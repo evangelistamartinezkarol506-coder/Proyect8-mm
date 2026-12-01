@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EvliPkio — Colonización Planetaria</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <header class="topbar">
+      <h1>EvliPkio</h1>
+      <div class="day">DÍA <strong id="day">1</strong></div>
+    </header>
+
+    <section class="resources" aria-label="Recursos">
+      <div class="resource"><span>⚡</span><strong id="energy">120</strong><small>ENERGÍA</small></div>
+      <div class="resource"><span>◈</span><strong id="minerals">80</strong><small>MINERALES</small></div>
+      <div class="resource"><span>✦</span><strong id="science">20</strong><small>CIENCIA</small></div>
+    </section>
+
+    <section class="planet-view">
+      <div class="stars"></div>
+      <div class="planet">
+        <div class="planet-glow"></div>
+        <div class="planet-surface"></div>
+      </div>
+
+      <div class="mission">
+        <p>COLONIA ACTIVA</p>
+        <h2 id="planet-name">EvliPkio Prime</h2>
+        <div class="bar"><span id="progress"></span></div>
+        <small id="progress-label">PROGRESO DE COLONIZACIÓN 18%</small>
+      </div>
+    </section>
+
+    <nav class="actions" aria-label="Acciones">
+      <button id="scan"><span>⌖</span>Explorar</button>
+      <button id="extract"><span>◆</span>Extraer</button>
+      <button id="research"><span>◎</span>Investigar</button>
+      <button id="colony"><span>⌂</span>Colonizar</button>
+    </nav>
+
+    <footer>
+      <p id="status">EvliPkio: comienza tu expedición.</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
