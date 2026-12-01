@@ -21,6 +21,7 @@ function advance() { state.day++; render(); }
 
 const startScreen = document.querySelector('#start-screen');
 document.querySelector('#play-button').addEventListener('click', () => {
+  document.body.classList.add('started');
   startScreen.classList.add('hidden');
   el.status.textContent = 'EvliPkio: expedición iniciada.';
   setTimeout(() => startScreen.remove(), 500);

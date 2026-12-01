@@ -14,7 +14,8 @@ body {
 #play-button { min-width: 220px; height: 72px; border: 1px solid var(--cyan); border-radius: 3px; color: #071019; background: var(--cyan); font: 700 19px 'Space Mono', monospace; letter-spacing: 5px; cursor: pointer; box-shadow: 0 0 32px #78edf055; transition: .2s; }
 #play-button span { margin-right: 8px; }
 #play-button:hover { background: #baffff; transform: scale(1.04); box-shadow: 0 0 45px #78edf088; }
-.game { min-height: 100vh; max-width: 1100px; margin: auto; position: relative; padding: 20px 32px 16px; }
+.game { min-height: 100vh; max-width: 1100px; margin: auto; position: relative; padding: 20px 32px 16px; visibility: hidden; opacity: 0; transform: scale(.98); transition: opacity .7s, transform .7s, visibility .7s; }
+body.started .game { visibility: visible; opacity: 1; transform: scale(1); }
 .topbar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #78edf033; }
 .topbar h1 { margin: 8px 0 14px; color: var(--cyan); font-size: clamp(24px, 4vw, 42px); letter-spacing: 8px; text-transform: uppercase; }
 .day { border: 1px solid #78edf055; border-radius: 4px; padding: 8px 12px; color: #99abb0; }
@@ -24,12 +25,15 @@ body {
 .resource span { grid-row: 1 / 3; color: var(--cyan); font-size: 28px; }
 .resource strong { font-size: 20px; }
 .resource small { color: #78979e; }
-.planet-view { height: 470px; position: relative; display: grid; place-items: center; overflow: hidden; }
+.planet-view { height: 470px; position: relative; display: grid; place-items: center; overflow: hidden; perspective: 900px; }
 .stars { position: absolute; inset: 0; background-image: radial-gradient(#c9ffff 1px, transparent 1px), radial-gradient(#78edf0 1px, transparent 1px); background-size: 83px 83px, 137px 137px; background-position: 20px 30px, 70px 10px; opacity: .42; }
-.planet { width: 300px; aspect-ratio: 1; position: relative; border-radius: 50%; filter: drop-shadow(0 0 28px #71dfe444); }
-.planet-glow { position: absolute; inset: -14px; border-radius: 50%; border: 1px solid #78edf055; box-shadow: 0 0 55px #78edf033, inset 0 0 45px #78edf022; }
-.planet-surface { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 30% 28%, #c6d9ba 0 3%, #74a486 8%, #31585a 22%, #1a343f 48%, #09141d 70%); box-shadow: inset -38px -12px 55px #02070a, inset 18px 10px 28px #a8d5b833; }
-.planet-surface::after { content: ''; position: absolute; width: 74px; height: 25px; border: 5px solid #92b69a66; border-color: #92b69a66 transparent transparent transparent; border-radius: 50%; left: 72px; top: 80px; transform: rotate(-28deg); }
+.planet { width: 300px; aspect-ratio: 1; position: relative; border-radius: 50%; filter: drop-shadow(0 0 28px #71dfe444); transform-style: preserve-3d; animation: planet-arrive 1.2s cubic-bezier(.2,.8,.2,1) both; }
+.planet-glow { position: absolute; inset: -14px; border-radius: 50%; border: 1px solid #78edf055; box-shadow: 0 0 55px #78edf044, inset 0 0 45px #78edf022; }
+.planet-surface { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 50%; background: radial-gradient(ellipse at 29% 26%, #d2e7c2 0 2%, #8dbb8b 8%, #527f69 22%, #31585a 42%, #1a343f 67%, #061019 100%); box-shadow: inset -42px -10px 62px #02070a, inset 16px 9px 28px #d5fff044; }
+.planet-surface::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background-image: radial-gradient(ellipse at 30% 37%, #a5c78b 0 7%, transparent 8%), radial-gradient(ellipse at 55% 61%, #82ad76 0 11%, transparent 12%), radial-gradient(ellipse at 68% 28%, #a5c78b 0 5%, transparent 6%), radial-gradient(ellipse at 22% 72%, #638c6c 0 8%, transparent 9%); background-size: 150% 100%; background-repeat: repeat-x; opacity: .76; animation: surface-drift 30s linear infinite; }
+.planet-surface::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, #ffffff35, transparent 25% 55%, #01070c99 82%); }
+.planet-atmosphere { position: absolute; inset: -7px; border-radius: 50%; border: 2px solid #9bf9f066; box-shadow: 0 0 18px #78edf077, inset 0 0 20px #78edf033; transform: rotateX(68deg) rotateZ(-20deg); pointer-events: none; }
+.planet::after { content: ''; position: absolute; width: 24px; height: 24px; border-radius: 50%; top: 21%; right: 4%; background: radial-gradient(circle at 30% 25%, #f6ffff, #94bec0 45%, #35515a 78%); box-shadow: 0 0 18px #78edf088; animation: moon-orbit 8s ease-in-out infinite alternate; }
 .mission { position: absolute; left: 0; bottom: 20px; width: 220px; background: linear-gradient(90deg, #09141ddd, transparent); }
 .mission p { color: var(--cyan); font-size: 11px; letter-spacing: 3px; }
 .mission h2 { font-family: Georgia, serif; font-size: 25px; margin: 4px 0 12px; }
@@ -41,4 +45,8 @@ body {
 .actions button span { display: block; color: var(--cyan); font-size: 22px; margin-bottom: 5px; }
 .actions button:hover { transform: translateY(-3px); border-color: var(--cyan); box-shadow: 0 8px 22px #78edf018; }
 footer { height: 34px; text-align: center; color: #78979e; font-size: 12px; }
+@keyframes planet-arrive { from { opacity: 0; transform: scale(.45) rotateY(-24deg); } to { opacity: 1; transform: scale(1) rotateY(0); } }
+@keyframes surface-drift { from { background-position: 0 0; } to { background-position: -300% 0; } }
+@keyframes moon-orbit { from { transform: translate(0, 0) scale(.8); } to { transform: translate(14px, -8px) scale(1); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
 @media (max-width: 700px) { .game { padding: 12px; } .planet-view { height: 420px; } .planet { width: 240px; } .mission { width: 190px; } .actions { grid-template-columns: repeat(2, 1fr); } }
