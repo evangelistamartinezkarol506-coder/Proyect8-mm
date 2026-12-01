@@ -19,6 +19,13 @@ function render(message) {
 
 function advance() { state.day++; render(); }
 
+const startScreen = document.querySelector('#start-screen');
+document.querySelector('#play-button').addEventListener('click', () => {
+  startScreen.classList.add('hidden');
+  el.status.textContent = 'EvliPkio: expedición iniciada.';
+  setTimeout(() => startScreen.remove(), 500);
+});
+
 document.querySelector('#scan').addEventListener('click', () => {
   if (state.energy < 10) return render('no queda suficiente energía para explorar.');
   state.energy -= 10; state.science += 8; advance();
